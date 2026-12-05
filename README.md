@@ -1,22 +1,46 @@
-## Slider Component 
+# React Slider — a carousel component built from scratch
 
-The component receives 3 mandatory props: react children, slideX, infinity:
+A reusable slider/carousel component written in React and TypeScript without any carousel library, with its own webpack setup.
 
-* slideX boolean prop allows moving to any slide selecting it in the slider pages bar
-* infinity boolean prop activate carousel option
+Built in 2020 by hand (pre-AI tooling).
 
-Component support swipes for mobile and desktop view. 
+## Features
 
-## Available Scripts
+- Accepts any React children as slides (text, images, iframes, components)
+- Drag/swipe navigation with a threshold, so a short accidental drag snaps back instead of changing the slide
+- Smooth CSS `transform` animation between slides
+- Optional infinite loop (`infinity`)
+- Optional page bar to jump to any slide (`slideX`)
+- Responsive: slide width follows the window size through a custom `useWindowSize` hook
 
-In the project directory, you can run:
+## Usage
 
-### `npm start`
+```tsx
+<Slider slideX={true} infinity={true}>
+  <div>Slide 1</div>
+  <img src="..." alt="Slide 2" />
+  <div>Slide 3</div>
+</Slider>
+```
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+| Prop       | Type      | Description                                  |
+|------------|-----------|----------------------------------------------|
+| `children` | ReactNode | The slides                                   |
+| `slideX`   | boolean   | Show the page bar to jump to any slide       |
+| `infinity` | boolean   | Loop from the last slide back to the first   |
 
+## Tech stack
 
-### `npm run build`
+React 16, TypeScript, custom webpack 4 config (TypeScript, CSS and image loaders, dev server). No UI or carousel libraries.
 
-Builds the app for production to the `build` folder.<br />
+## Run locally
+
+```bash
+npm install
+npm start            # webpack dev server
+npm run build        # production build
+```
+
+## Author
+
+Aleksandr Dombrovski — AI-Native Product Engineer (React, TypeScript, AI), Tallinn, Estonia.
